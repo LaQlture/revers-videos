@@ -49,7 +49,8 @@ def load_words(path, fixes):
     words = []
     for w in raw:
         t = w["w"]
-        if words and (t.startswith("'") or t.startswith("-") or t in {"?", "!", ":", ";", ","}):
+        glue = re.match(r"^[.,]\w", t) is not None  # « Pets » + « .com », « 1 » + « ,2 »
+        if words and (t.startswith("'") or t.startswith("-") or glue or t in {"?", "!", ":", ";", ","}):
             words[-1]["w"] += ("\u202f" + t) if t in {"?", "!", ":", ";"} else t
             words[-1]["e"] = w["e"]
         else:
@@ -62,10 +63,17 @@ def load_words(path, fixes):
             out[-1]["e"] = w["e"]
         else:
             out.append(w)
+    seen = {}
     for w in out:
-        for a, b in fixes:
-            if w["w"] == a:
+        orig = w["w"]
+        n = seen.get(orig, 0)
+        seen[orig] = n + 1
+        for f in fixes:
+            a, b = f[0], f[1]
+            # (a, b) = toutes les occurrences ; (a, b, k) = seulement la k-ième (0 = première)
+            if orig == a and (len(f) == 2 or f[2] == n):
                 w["w"] = b
+                break
     return out
 
 

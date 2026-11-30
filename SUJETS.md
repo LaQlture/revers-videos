@@ -5,6 +5,7 @@ Vérifications faites sur TikTok (recherche vidéo, versions françaises).
 ## Publiés
 - **Juicero** (hors série, 29/11/2026) — aucune version FR au moment du test
 - **Webvan** (Épisode #1, 29/11/2026) — aucune version FR au moment du test
+- **Pets.com** (Épisode #2, 30/11/2026) — aucune version FR au 29/11 ; accroche « chiffre choc » (268 jours)
 
 ## Rejetés (déjà traités en français)
 | Sujet | Constat | Date du test |
@@ -27,5 +28,4 @@ Vérifications faites sur TikTok (recherche vidéo, versions françaises).
 | Quibi | 2 versions FR (sous le seuil, mais récentes) |
 
 ## À tester (filtre à refaire avant production)
-- Pets.com (aucune version FR au 29/11 — attention : la mascotte est un personnage protégé, ne pas la dessiner)
 - Jawbone, Zune, Google Glass, Segway (angle entreprise uniquement), Theranos (probablement saturé)
