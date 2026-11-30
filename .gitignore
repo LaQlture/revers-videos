@@ -1,0 +1,4 @@
+work/
+*.mp4
+voice16k.wav
+__pycache__/

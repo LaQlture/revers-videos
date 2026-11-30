@@ -1,0 +1,64 @@
+# Revers — histoires business (TikTok)
+
+Chaîne TikTok **Revers** (@revers.eco) : « Le revers des boîtes qui font l'actu 📈📉 Histoires vraies, faits vérifiés. »
+Claude produit chaque épisode de A à Z (sujet, vérification, script, voix, images, montage, description) ; la publication se fait **à la main** sur TikTok.
+
+> ⚠️ Ce dépôt est **séparé** de `la-qlture-videos` et `enigmatik-videos`. Aucune automatisation de publication n'est branchée ici : rien ne part sur un autre compte.
+
+## Fabriquer un épisode
+
+```bash
+pip install --break-system-packages faster-whisper numpy pillow   # ffmpeg requis
+python3 engine/transcribe.py episodes/<ep>/assets/voice16k.wav episodes/<ep>/words.json small
+python3 engine/render_story.py episodes/<ep> --frames 2,10,30      # aperçus dans episodes/<ep>/work/
+python3 engine/render_story.py episodes/<ep>                       # rendu complet
+ffmpeg -i episodes/<ep>/<sortie>.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -c:a aac -b:a 192k out.mp4
+```
+
+Un épisode = un dossier `episodes/<nom>/` avec :
+- `episode.py` : `SCENES` (fonds par tranche de temps), `overlays()` (chiffres, tampons, pastilles), `FIXES` (corrections des sous-titres), `SFX`, `OUTPUT`, `TOTAL`
+- `words.json` : timings mot à mot de la voix (faster-whisper, modèle `small`)
+- `assets/` : `voice.mp3` + images
+
+## Règles de production (issues des tests et des retours)
+
+**Sujet**
+1. **Filtre anti-doublon** : avant toute production, chercher le sujet sur TikTok (recherche vidéo, en français). S'il existe **3 versions françaises ou plus dans le mois**, on passe au suivant.
+2. Les bons gisements : histoires connues **en anglais** mais pas encore racontées en français. Les gros sujets d'actu française (ex. GiFi) sont déjà couverts par les médias.
+3. Faits recoupés dans au moins deux sources sérieuses. Jamais d'invention.
+
+**Script et voix**
+- 65–85 s (au-dessus de 61 s pour Creator Rewards). Accroche forte dans les 2 premières secondes.
+- Voix ElevenLabs **Lucas Doré – Casual Narrator** (`ULDw9NhSQODAHXxn70tR`), modèle `eleven_v4`, 1 seule prise.
+- Nombres écrits en toutes lettres dans le texte envoyé à la voix.
+- Fin : « Et toi, … ? Abonne-toi pour la prochaine histoire. » + « REVERS » à l'écran.
+
+**Visuels**
+- **Jamais plus de 5 secondes sur le même plan.** ~20 plans par épisode. Pas de fond uni derrière les graphiques : toujours une image.
+- Images : générées (ElevenLabs `bytedance-seedream-4`, 1 génération, « no logos, no readable text ») ou photos **domaine public / CC0** (Wikimedia Commons, tailles de miniature standard 1920px/3840px). CC BY seulement si indispensable, avec la ligne de crédits fournie pour la description.
+- **Pas de photos de personnes réelles** : fiche illustrée (silhouette + nom + rôle). **Pas de logos** : noms de marques en texte.
+- Ne jamais coller un nom de personne réelle sur un visage généré.
+
+**Son**
+- Voix + musique de fond douce (atténuée sous la voix) + petits impacts sur les tampons. **Aucun bruit de transition** entre les plans.
+- Normalisation à −14 LUFS.
+
+**Description TikTok (modèle)**
+```
+📼 Épisode #N · [Entreprise]
+[Phrase choc]
+[Question pour les commentaires] 👇
+
+#revers #histoire #business #[sujet1] #[sujet2] #[sujet3]
+```
+6 hashtags maximum. Cocher « contenu généré par IA ». Compte TikTok **personnel** (un compte Business n'est pas éligible à Creator Rewards).
+
+## Épisodes
+
+| Dossier | Publié | Épisode |
+|---|---|---|
+| `episodes/hs-juicero` | 29/11/2026 | Hors série (sans numéro) |
+| `episodes/ep01-webvan` | 29/11/2026 | Épisode #1 |
+| `episodes/00-blockbuster-netflix-reserve` | non publié | Réserve (sujet saturé en FR, déconseillé) |
+
+Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
