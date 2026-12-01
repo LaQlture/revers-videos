@@ -45,7 +45,7 @@ Un épisode = un dossier `episodes/<nom>/` avec :
 
 **Description TikTok (modèle)**
 ```
-📼 Épisode #N · [Entreprise]
+📼 Épisode n°N · [Entreprise]   ← « n° », jamais « # » (TikTok le prend pour un hashtag)
 [Phrase choc]
 [Question pour les commentaires] 👇
 
