@@ -6,6 +6,7 @@ Vérifications faites sur TikTok (recherche vidéo, versions françaises).
 - **Juicero** (hors série, 29/11/2026) — aucune version FR au moment du test
 - **Webvan** (Épisode #1, 29/11/2026) — aucune version FR au moment du test
 - **Pets.com** (Épisode #2, 30/11/2026) — aucune version FR au 29/11 ; accroche « chiffre choc » (268 jours)
+- **Iridium** (Épisode #3, 01/12/2026) — 0 version FR, ~10 EN + 1 ES (risque de traduction rapide) ; accroche « paradoxe » (5 Mds $ / ne capte pas chez toi) ; 1er sujet hors dot-com e-commerce
 
 ## Rejetés (déjà traités en français)
 | Sujet | Constat | Date du test |
