@@ -2,7 +2,7 @@
 """Rendu d'une vidéo « histoire business » 1080x1920 à partir d'un épisode Python (scènes + incrustations)
 et des timings mot à mot de la voix off.
 
-Usage : python3 render_story.py <dossier_episode> [--frames t1,t2,...]
+Usage : python3 render_story.py <dossier_episode> [--frames t1,t2,...] [--nosubs]
 Le dossier contient : episode.py (SCENES, OVERLAYS, FIXES), words.json, assets/voice.mp3, assets/*.jpg
 """
 import json, math, os, re, subprocess, sys, wave, importlib.util, random
@@ -439,7 +439,7 @@ def whoosh(sr=44100, dur=0.45, seed=1):
     return y * env * 1.2
 
 
-def build_audio(ep_dir, total, sfx_times, music_db=-23):
+def build_audio(ep_dir, total, sfx_times, music_db=-29):  # -29 dB = musique à 50 % (demande du 01/12)
     voice = os.path.join(ep_dir, "assets", "voice.mp3")
     vwav = os.path.join(ep_dir, "work", "voice44.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", voice, "-ac", "1", "-ar", "44100", vwav], check=True)
@@ -476,8 +476,13 @@ def build_audio(ep_dir, total, sfx_times, music_db=-23):
 
 
 # ---------------------------------------------------------------- principal
+NOSUBS = False
+
+
 def main():
     ep_dir = sys.argv[1]
+    global NOSUBS
+    NOSUBS = "--nosubs" in sys.argv  # test : vidéo sans sous-titres
     spec = importlib.util.spec_from_file_location("episode", os.path.join(ep_dir, "episode.py"))
     ep = importlib.util.module_from_spec(spec)
     sys.modules["render_story"] = sys.modules[__name__]
@@ -503,7 +508,8 @@ def main():
         else:
             canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         ep.overlays(canvas, t)
-        draw_subtitle(canvas, chunks, t)
+        if not NOSUBS:
+            draw_subtitle(canvas, chunks, t)
         g = grains[int(t * FPS) % len(grains)]
         rgb = canvas.convert("RGB")
         rgb = Image.blend(rgb, Image.merge("RGB", (g, g, g)), 0.06)
@@ -541,6 +547,8 @@ def main():
                    check=True)
     mix = build_audio(ep_dir, total, ep.SFX)
     out = os.path.join(ep_dir, ep.OUTPUT)
+    if NOSUBS:
+        out = out.replace(".mp4", "_sans-sous-titres.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
                    check=True)
