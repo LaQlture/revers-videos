@@ -62,3 +62,8 @@ Un épisode = un dossier `episodes/<nom>/` avec :
 | `episodes/00-blockbuster-netflix-reserve` | non publié | Réserve (sujet saturé en FR, déconseillé) |
 
 Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
+
+## Fin de vidéo : flèche « s'abonner » (02/12/2026)
+- Plus de flèche vers le bas : `R.arrow_follow(c, t0, t)` (style C validé : pointillés arrondis qui arrivent à l'horizontale sur l'avatar + « + » de TikTok, tirets qui défilent, petit rebond).
+- Calibrage iPhone : vidéo agrandie x1,33 et rognée ~54 px de chaque côté ; avatar ≈ (957, 1068), « + » ≈ (957, 1119) en pixels vidéo.
+- Zone sûre texte : x 60 → 880, y 150 → 1650. Sous-titres centrés à x = 480, largeur max 760.

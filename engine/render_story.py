@@ -339,40 +339,78 @@ FOLLOW_TARGET = (957, 1095)  # entre le centre de l'avatar (y≈1068) et le « +
 FOLLOW_RADIUS = 52            # rayon de l'avatar à l'écran, en pixels vidéo
 
 
-def arrow_follow(canvas, t0, t, start=(480, 1235), target=FOLLOW_TARGET, color=None):
-    """Flèche arrondie qui monte depuis le bas puis arrive à l'horizontale sur l'avatar « s'abonner »."""
+def _catmull(pts, n=30):
+    out = []
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(n):
+            t = k / n
+            t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[c]) + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2
+                                    + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3) for c in (0, 1)))
+    out.append(tuple(pts[-1]))
+    return out
+
+
+def _resample(path, step=2.0):
+    out = [path[0]]
+    acc = 0.0
+    for a, b in zip(path, path[1:]):
+        seg = math.hypot(b[0] - a[0], b[1] - a[1])
+        while seg > 0 and acc + seg >= step:
+            u = (step - acc) / seg
+            a = (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+            out.append(a)
+            seg = math.hypot(b[0] - a[0], b[1] - a[1])
+            acc = 0.0
+        acc += seg
+    return out
+
+
+def arrow_follow(canvas, t0, t, color=None, draw_time=0.7):
+    """Flèche « s'abonner » style C (validé le 02/12) : courbe en pointillés qui arrive à
+    l'horizontale sur l'avatar. Animation : les tirets se dessinent, puis défilent vers le
+    bouton pendant que la pointe fait un petit rebond."""
     dt = t - t0
     if dt < 0:
         return
     color = color or YELLOW
-    p = ease_out(dt / 0.6)
-    nudge = 12 * math.sin(max(0.0, dt - 0.6) * 7)  # petit va-et-vient « clique ici »
-    head = 60
-    tipx = target[0] - FOLLOW_RADIUS - 14 + nudge
-    tipy = target[1]
-    x0, y0 = start
-    x2, y2 = tipx - head, tipy          # fin du trait
-    x1, y1 = x0 + 230, tipy             # point de contrôle à la même hauteur : arrivée horizontale
+    nudge = 10 * max(0.0, math.sin(max(0.0, dt - draw_time) * 6))  # rebond vers l'avatar
+    tip = (FOLLOW_TARGET[0] - FOLLOW_RADIUS - 10 + nudge, FOLLOW_TARGET[1])
+    way = [(500, 1255), (565, 1165), (660, 1115), (780, 1096), tip]
+    path = _resample(_catmull(way), 2.0)
+    head, r0, r1 = 58, 7, 11
+    body = path[:-10]
+    N = len(body)
+    shown = int(N * ease_out(dt / draw_time))
+    march = int(max(0.0, dt - draw_time) * 40)  # les tirets avancent vers le bouton
+    ang = math.atan2(path[-1][1] - path[-8][1], path[-1][0] - path[-8][0])
     S = 2
-    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    n = 40
-    pts = []
-    for i in range(int(n * p) + 1):
-        u = i / n
-        bx = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * x1 + u ** 2 * x2
-        by = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * y1 + u ** 2 * y2
-        pts.append((bx * S, by * S))
-    if len(pts) >= 2:
-        d.line(pts, fill=(0, 0, 0, 150), width=34 * S, joint="curve")
-        d.line(pts, fill=color + (255,), width=22 * S, joint="curve")
-        q = pts[0]
-        d.ellipse((q[0] - 11 * S, q[1] - 11 * S, q[0] + 11 * S, q[1] + 11 * S), fill=color + (255,))
-    if p >= 0.98:
-        tri = [(tipx * S, tipy * S), ((x2 - 4) * S, (tipy - 44) * S), ((x2 - 4) * S, (tipy + 44) * S)]
-        d.polygon(tri, fill=color + (255,), outline=(0, 0, 0, 150))
-    im = im.resize((W, H), Image.LANCZOS)
-    canvas.alpha_composite(im)
+    for pass_ in ("shadow", "main"):
+        im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        fill = (0, 0, 0, 170) if pass_ == "shadow" else color + (255,)
+        extra = 6 if pass_ == "shadow" else 0
+        for k in range(shown):
+            if ((k - march) // 9) % 2:
+                continue
+            q = body[k]
+            r = r0 + (r1 - r0) * k / max(1, N - 1) + extra
+            d.ellipse(((q[0] - r) * S, (q[1] - r) * S, (q[0] + r) * S, (q[1] + r) * S), fill=fill)
+        if shown >= N - 1:
+            for sg in (1, -1):
+                a = ang + math.pi - sg * math.radians(38)
+                e = (tip[0] + head * math.cos(a), tip[1] + head * math.sin(a))
+                wdt = 2 * r1 + 2 * extra
+                d.line([(tip[0] * S, tip[1] * S), (e[0] * S, e[1] * S)], fill=fill, width=int(wdt * S))
+                for q in (tip, e):
+                    rr = wdt / 2
+                    d.ellipse(((q[0] - rr) * S, (q[1] - rr) * S, (q[0] + rr) * S, (q[1] + rr) * S), fill=fill)
+        im = im.resize((W, H), Image.LANCZOS)
+        if pass_ == "shadow":
+            im = im.filter(ImageFilter.GaussianBlur(6))
+        canvas.alpha_composite(im)
 
 def falling_chart(canvas, t0, t, y=760, out_t=None):
     dt = t - t0
