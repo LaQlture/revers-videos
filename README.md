@@ -81,3 +81,6 @@ Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
 
 ## Règle des écrits à l'écran (02/12)
 Les incrustations ne répètent jamais ce que dit la voix (doublon avec les sous-titres). Elles ajoutent une info : un chiffre dérivé, un contexte, une date, un visuel (symboles, barres, chargement).
+
+## Sous-titres validés (02/12)
+Phrases entières de 2 à 6 mots écrites à la main par épisode (`SUB_PHRASES`), jamais un mot seul ni un bout de phrase orphelin, 2 lignes max, centrées (largeur ≤ 680 px), mot-clé en rouge (perte) ou vert (réussite).
