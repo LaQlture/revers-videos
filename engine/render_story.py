@@ -122,7 +122,7 @@ def text_sprite(txt, font, fill, stroke=8, shadow=True):
     return im
 
 
-SUB_CX = 470  # centre des sous-titres, décalé à gauche (calibrage du 02/12)
+SUB_CX = 480  # centre des sous-titres, décalé à gauche (calibrage du 02/12)
 
 
 def draw_subtitle(canvas, chunks, t, y_center=1330):
@@ -133,7 +133,7 @@ def draw_subtitle(canvas, chunks, t, y_center=1330):
             widths = [F_SUB.getlength(w["w"]) for w in ws]
             total = sum(widths) + space * (len(ws) - 1)
             # zone sûre : à gauche de la colonne de boutons TikTok (x < 880)
-            scale = min(1.0, 800 / total)
+            scale = min(1.0, 760 / total)
             x = SUB_CX - total * scale / 2
             for w, wd in zip(ws, widths):
                 active = w["s"] <= t + 0.03
