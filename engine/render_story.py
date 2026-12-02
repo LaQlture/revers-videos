@@ -99,6 +99,100 @@ def chunk_words(words, max_chars=16, max_words=3):
     return res
 
 
+# --- sous-titres « phrases propres » (demande du 02/12) : jamais un mot seul, jamais un bout de phrase orphelin
+FUNC = {"de", "du", "des", "la", "le", "les", "l'", "un", "une", "à", "au", "aux", "en", "et", "ou", "qui", "que",
+        "qu'", "ce", "se", "sa", "son", "ses", "pour", "par", "sur", "dans", "avec", "d'", "n'", "ne", "y", "il",
+        "ils", "est", "a", "mais", "plus", "très", "tu", "te", "on", "c'est"}
+
+
+def _bare(w):
+    return re.sub(r"[^\w'’]", "", w.lower())
+
+
+def chunk_phrases(words, max_chars=26, min_words=2):
+    # 1) propositions coupées sur la ponctuation
+    clauses, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[,.:;?!…]$", w["w"]):
+            clauses.append(cur)
+            cur = []
+    if cur:
+        clauses.append(cur)
+    # 2) une proposition d'un seul mot se colle à sa voisine (« Londres, 1999. », « Novembre 1999, le site… »)
+    merged = []
+    i = 0
+    while i < len(clauses):
+        c = clauses[i]
+        if sum(len(x["w"].split("-")) for x in c) < min_words and i + 1 < len(clauses) and not re.search(r"[.?!…]$", c[-1]["w"]):
+            clauses[i + 1] = c + clauses[i + 1]
+        elif sum(len(x["w"].split("-")) for x in c) < min_words and merged:
+            merged[-1] = merged[-1] + c
+        else:
+            merged.append(c)
+        i += 1
+    # 3) découpe équilibrée des propositions longues (programmation dynamique)
+    def cost(part):
+        txt = " ".join(x["w"] for x in part)
+        k = 0.0
+        nw = sum(len(x["w"].split("-")) for x in part)  # « Abonne-toi » compte pour 2 mots
+        if nw < min_words:
+            k += 100
+        if len(txt) > max_chars:
+            k += (len(txt) - max_chars) * 1.5 + (100 if len(txt) > 34 else 0)  # au-delà : 2 lignes max
+        last = _bare(part[-1]["w"])
+        if last in FUNC or re.match(r"^(qu|d|l|n|c|s)'\w{0,4}$", last):
+            k += 12
+        if re.fullmatch(r"\d+", part[-1]["w"]):  # jamais « 25 » séparé de « millions »
+            k += 25
+        if re.search(r"[,.:;?!…]$", part[-1]["w"]):
+            k -= 2
+        return k + 4 + abs(len(txt) - 18) * 0.08
+    out = []
+    for c in merged:
+        n = len(c)
+        best = [(0.0, [])] + [(1e9, None)] * n
+        for j in range(1, n + 1):
+            for i0 in range(max(0, j - 6), j):
+                if best[i0][1] is None:
+                    continue
+                v = best[i0][0] + cost(c[i0:j])
+                if v < best[j][0]:
+                    best[j] = (v, best[i0][1] + [(i0, j)])
+        out += [c[a:b] for a, b in best[n][1]]
+    res = []
+    for i, c in enumerate(out):
+        end = c[-1]["e"] + 0.3
+        if i + 1 < len(out):
+            end = min(end, out[i + 1][0]["s"])
+        res.append((c[0]["s"], end, c))
+    return res
+
+
+def chunk_from_phrases(words, phrases):
+    """Sous-titres écrits à la main par l'épisode (SUB_PHRASES) : on aligne chaque phrase sur les mots de la voix."""
+    norm = lambda x: re.sub(r"[\W_]", "", x.lower())
+    out, i = [], 0
+    for ph in phrases:
+        target, acc, part = norm(ph), "", []
+        while i < len(words) and len(acc) < len(target):
+            acc += norm(words[i]["w"])
+            part.append(words[i])
+            i += 1
+        if acc != target:
+            raise ValueError(f"sous-titre mal aligné : « {ph} » ≠ « {' '.join(x['w'] for x in part)} »")
+        out.append((ph, part))
+    if i != len(words):
+        raise ValueError("mots non couverts : " + " ".join(x["w"] for x in words[i:]))
+    res = []
+    for k, (ph, c) in enumerate(out):
+        end = c[-1]["e"] + 0.3
+        if k + 1 < len(out):
+            end = min(end, out[k + 1][1][0]["s"])
+        res.append((c[0]["s"], end, ph))
+    return res
+
+
 _sub_cache = {}
 
 

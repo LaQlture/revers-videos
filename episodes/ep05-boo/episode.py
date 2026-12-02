@@ -15,6 +15,25 @@ FIXES = [("dollars,", "dollars.", 0), ("dépensé", "Dépensés"), ("vêtements,
          ("concorde,", "Concorde,"), ("1999,", "1999 :", 0), ("A", "À"), ("ils", "il", 1),
          ("marchent", "marche"), ("qu'ils", "qu'il"), ("n'arrivent.", "n'arrive.")]
 
+# sous-titres écrits à la main (style minimaliste) : des phrases entières, jamais un mot seul
+SUB_PHRASES = [
+    "135 millions de dollars.", "Dépensés en 18 mois.", "Pour un site de vêtements…", "presque impossible à ouvrir.",
+    "Londres, 1999.", "Deux jeunes Suédois", "lancent Boo.com,", "le site de mode",
+    "le plus ambitieux de la planète.", "7 langues,", "18 monnaies,", "des vêtements", "qu'on fait tourner en 3D,",
+    "et une assistante virtuelle,", "Miss Boo, qui te conseille", "à chaque clic.", "Avant même d'avoir vendu",
+    "un seul t-shirt,", "Boo.com dépense", "25 millions de dollars", "en publicité.", "Les fondateurs",
+    "voyagent en Concorde,", "ils dorment dans des palaces.", "Novembre 1999 :", "le site ouvre enfin.",
+    "Mais il y a un problème.", "À l'époque,", "presque tout le monde", "se connecte à Internet",
+    "par la ligne du téléphone.", "Une connexion lente,", "très lente.", "Et le site de Boo.com", "est très lourd.",
+    "Les pages mettent", "une éternité à charger.", "Et sur Mac,", "il ne marche même pas.",
+    "Les clients abandonnent,", "les ventes ne suivent pas,", "et l'argent part", "bien plus vite qu'il n'arrive.",
+    "Le 18 mai 2000,", "Boo.com est placé en liquidation,", "6 mois à peine", "après son ouverture.",
+    "Ce qui reste de l'entreprise", "est revendu", "moins de 2 millions de dollars.", "Le plus fou ?",
+    "Aujourd'hui, acheter ses vêtements", "en ligne avec des photos", "qui tournent à 360 degrés,",
+    "c'est devenu normal.", "Boo.com avait juste", "20 ans d'avance.", "Et toi,", "tu attends combien de temps",
+    "qu'une page charge", "avant d'abandonner ?", "Abonne-toi", "pour la prochaine histoire.",
+]
+
 _G, _Rd, _Y = R.GREEN, R.RED, R.YELLOW
 SUB_COLORS = {  # version B : mot-clé coloré selon le sens
     "dépensés": _Rd, "impossible": _Rd, "ambitieux": _G, "3d": _G, "concorde": _Y, "palaces": _Y,
