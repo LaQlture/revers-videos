@@ -75,3 +75,5 @@ Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
   04/12 ~20 h 50 : épisodes n°5 et n°6 ; 05/12 ~21 h : n°7 seul ; puis 1 Short par jour à 12 h dès le 06/12.
 - Titre YouTube : « <Sujet> : <punchline chiffrée> | Revers n°N » ; catégorie Education (27), isAiGenerated, pas pour enfants.
 - TikTok : toujours livré dans la conversation, posté à la main à 12 h.
+- Validation (02/12) : chaque nouvel épisode est d'abord créé en BROUILLON Buffer (saveToDraft) et envoyé dans la conversation.
+  Rien ne part sur YouTube sans le « go » de l'utilisateur ; après le go → publication immédiate (ou à l'heure prévue si la limite 2/24 h l'impose).
