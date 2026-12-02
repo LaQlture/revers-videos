@@ -39,3 +39,19 @@ Utilisable même si l'ordinateur de l'utilisateur est éteint (revérifier par r
 - **Friendster** — 0 FR (EN, PH). ⚠️ attendre quelques épisodes (trop proche de MySpace).
 - **Vine** — 1 FR (14/11), EN très récentes. ⚠️ limite, à faire vite ou plus tard.
 Rejetés ce soir : Segway (saturé FR + EN viral), Quibi (FR il y a 4 jours), AOL-Time Warner (2 FR en novembre), Atari E.T. (saturé FR).
+
+## Nouvelle règle (02/12/2026, décision de l'utilisateur)
+- Un sujet déjà traité en français n'est plus éliminé. Le contrôle sert à repérer les angles déjà pris et à éviter de sortir le même sujet le même jour qu'un autre compte.
+- Les contrôles se font **une fois par semaine, la veille**, quand l'utilisateur est sur son ordinateur (il envoie un message) : 7 sujets validés = 1 par jour pour 7 jours.
+
+## Planning semaine 1 (contrôlé sur TikTok le 02/12 au soir)
+| Date | Épisode | Sujet | Type |
+|---|---|---|---|
+| 03/12 | n°5 | Boo.com | e-commerce bulle internet |
+| 04/12 | n°6 | Netflix / Qwikster | erreur d'une grande marque |
+| 05/12 | n°7 | Segway | produit trop hypé |
+| 06/12 | n°8 | AOL-Time Warner | fusion ratée |
+| 07/12 | n°9 | Vine | appli / réseau social |
+| 08/12 | n°10 | Quibi | streaming |
+| 09/12 | n°11 | Friendster | réseau social (espacé de MySpace) |
+Prochain contrôle : à la demande de l'utilisateur, avant le 10/12.
