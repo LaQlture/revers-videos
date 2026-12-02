@@ -112,8 +112,10 @@ def sparkle(p, x, y, r=18, col=INK):
 
 # ------------------------------------------------------------------ plans 1 à 8
 def r01(p):
-    p.text((CX, 380), "250 000 $", F("InterDisplay-Black.otf", 150))
-    p.text((CX, 490), "par jour", ImageFont.truetype(LORA, 58 * 2), RED)
+    f = F("InterDisplay-Black.otf", 124)  # titre d'ouverture = sous-titre du début
+    w1, w2 = p.d.textlength("135 ", font=f) / 2, p.d.textlength("135 millions", font=f) / 2
+    p.text((CX - w2 / 2, 290), "135", f, RED, "lm"); p.text((CX - w2 / 2 + w1, 290), "millions", f, INK, "lm")
+    p.text((CX, 425), "de dollars", f, INK)
     blob(p, CX, 860, 250)
     shadow(p, CX, 1030, 260)
     for dx, dy, a in [(-130, 990, -8), (110, 995, 6), (0, 1000, -2), (-60, 945, 9), (70, 940, -6), (10, 895, 3)]:
@@ -527,6 +529,8 @@ if __name__ == "__main__":
         base[n] = draw_plan(fn).im.copy()
     frames = []
     for k, (s0, e0, ph) in enumerate(SUBS, 1):  # une image par sous-titre, sur le plan où il apparaît
+        if k == 1 and getattr(M.ep, "SUB_TITLE_FIRST", False):
+            continue
         mid = (s0 + e0) / 2
         n = next(i for i, (t0, t1, _) in enumerate(PLANS, 1) if t0 <= mid < t1)
         p = Pen(); p.im = base[n].copy(); p.d = ImageDraw.Draw(p.im); M.subtitle(p, ph)

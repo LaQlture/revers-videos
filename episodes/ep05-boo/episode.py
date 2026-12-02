@@ -16,6 +16,8 @@ FIXES = [("dollars,", "dollars.", 0), ("dépensé", "Dépensés"), ("vêtements,
          ("marchent", "marche"), ("qu'ils", "qu'il"), ("n'arrivent.", "n'arrive.")]
 
 # sous-titres écrits à la main (style minimaliste) : des phrases entières, jamais un mot seul
+# DA Revers : le gros chiffre d'ouverture s'affiche en TITRE et sert de sous-titre -> la 1re phrase n'est pas sous-titrée
+SUB_TITLE_FIRST = True
 SUB_PHRASES = [
     "135 millions de dollars.", "Dépensés en 18 mois.", "Pour un site de vêtements…", "presque impossible à ouvrir.",
     "Londres, 1999.", "Deux jeunes Suédois", "lancent Boo.com,", "le site de mode",

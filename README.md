@@ -84,3 +84,6 @@ Les incrustations ne répètent jamais ce que dit la voix (doublon avec les sous
 
 ## Sous-titres validés (02/12)
 Phrases entières de 2 à 6 mots écrites à la main par épisode (`SUB_PHRASES`), jamais un mot seul ni un bout de phrase orphelin, 2 lignes max, centrées (largeur ≤ 680 px), mot-clé en rouge (perte) ou vert (réussite).
+
+## DA d'ouverture (02/12)
+Chaque vidéo commence par un gros chiffre écrit en titre (ex. « 135 millions de dollars »). Ce titre sert de sous-titre pour la 1re phrase (`SUB_TITLE_FIRST = True`) ; les sous-titres commencent à la phrase suivante.
