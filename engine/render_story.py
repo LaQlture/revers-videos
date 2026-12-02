@@ -122,6 +122,9 @@ def text_sprite(txt, font, fill, stroke=8, shadow=True):
     return im
 
 
+SUB_CX = 470  # centre des sous-titres, décalé à gauche (calibrage du 02/12)
+
+
 def draw_subtitle(canvas, chunks, t, y_center=1330):
     for s, e, ws in chunks:
         if s <= t < e:
@@ -129,8 +132,9 @@ def draw_subtitle(canvas, chunks, t, y_center=1330):
             space = F_SUB.getlength(" ") + 26
             widths = [F_SUB.getlength(w["w"]) for w in ws]
             total = sum(widths) + space * (len(ws) - 1)
-            scale = min(1.0, 940 / total)
-            x = (W - total * scale) / 2
+            # zone sûre : à gauche de la colonne de boutons TikTok (x < 880)
+            scale = min(1.0, 800 / total)
+            x = SUB_CX - total * scale / 2
             for w, wd in zip(ws, widths):
                 active = w["s"] <= t + 0.03
                 current = w["s"] <= t + 0.03 < w["e"] + 0.08
@@ -325,6 +329,52 @@ def arrow_down(canvas, t0, t, y=1520, out_t=None):
     col = YELLOW + (int(255 * p),)
     d.polygon([(cx - 60, yy), (cx + 60, yy), (cx, yy + 70)], fill=col)
     d.rectangle((cx - 18, yy - 70, cx + 18, yy), fill=col)
+
+
+# Cible du bouton « s'abonner » (avatar + « + ») dans la colonne de droite de TikTok,
+# calibrée le 02/12/2026 sur une capture iPhone en mode spectateur : la vidéo est
+# agrandie (x1,22) et rognée d'environ 53 px de chaque côté ; avatar ≈ (957, 1069).
+# Zone sûre pour le texte : x 60 → 880, y 150 → 1650 (au-delà : boutons et légende TikTok).
+FOLLOW_TARGET = (957, 1075)
+
+
+def arrow_follow(canvas, t0, t, start=(500, 1120), target=FOLLOW_TARGET, color=None):
+    """Flèche arrondie qui se dessine puis pointe vers le bouton s'abonner (à droite)."""
+    dt = t - t0
+    if dt < 0:
+        return
+    color = color or YELLOW
+    p = ease_out(dt / 0.6)
+    nudge = 10 * math.sin(max(0.0, dt - 0.6) * 7)  # petit mouvement « clique ici »
+    x0, y0 = start
+    x2, y2 = target[0] - 118 + nudge, target[1] + 22
+    x1, y1 = x0 + 250, y0 + 190  # point de contrôle : la courbe passe par en dessous
+    S = 2
+    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    n = 40
+    pts = []
+    for i in range(int(n * p) + 1):
+        u = i / n
+        bx = (1 - u) ** 2 * x0 + 2 * (1 - u) * u * x1 + u ** 2 * x2
+        by = (1 - u) ** 2 * y0 + 2 * (1 - u) * u * y1 + u ** 2 * y2
+        pts.append((bx * S, by * S))
+    if len(pts) >= 2:
+        d.line(pts, fill=(0, 0, 0, 150), width=34 * S, joint="curve")
+        d.line(pts, fill=color + (255,), width=22 * S, joint="curve")
+        for q in (pts[0], pts[-1]):
+            d.ellipse((q[0] - 11 * S, q[1] - 11 * S, q[0] + 11 * S, q[1] + 11 * S), fill=color + (255,))
+    if p >= 0.98:
+        u = 1.0
+        tx, ty = 2 * (1 - u) * (x1 - x0) + 2 * u * (x2 - x1), 2 * (1 - u) * (y1 - y0) + 2 * u * (y2 - y1)
+        L = math.hypot(tx, ty)
+        tx, ty = tx / L, ty / L
+        nx, ny = -ty, tx
+        hx, hy = x2 + tx * 55, y2 + ty * 55
+        tri = [(hx * S, hy * S), ((x2 + nx * 42) * S, (y2 + ny * 42) * S), ((x2 - nx * 42) * S, (y2 - ny * 42) * S)]
+        d.polygon(tri, fill=color + (255,), outline=(0, 0, 0, 150))
+    im = im.resize((W, H), Image.LANCZOS)
+    canvas.alpha_composite(im)
 
 
 def falling_chart(canvas, t0, t, y=760, out_t=None):
