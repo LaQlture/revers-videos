@@ -31,3 +31,11 @@ Vérifications faites sur TikTok (recherche vidéo, versions françaises).
 
 ## À tester (filtre à refaire avant production)
 - Jawbone, Zune, Google Glass, Segway (angle entreprise uniquement), Theranos (probablement saturé)
+
+## Stock validé anti-doublon (vérifié sur TikTok le 02/12/2026 au soir)
+Utilisable même si l'ordinateur de l'utilisateur est éteint (revérifier par recherche web si > 7 jours).
+- **Boo.com** — 0 version FR (EN + ES seulement). Site de mode, ~135-188 M$ brûlés en 18 mois. ✅
+- **Netflix / Qwikster (2011)** — 1 FR il y a ~7 semaines, EN récentes. ✅
+- **Friendster** — 0 FR (EN, PH). ⚠️ attendre quelques épisodes (trop proche de MySpace).
+- **Vine** — 1 FR (14/11), EN très récentes. ⚠️ limite, à faire vite ou plus tard.
+Rejetés ce soir : Segway (saturé FR + EN viral), Quibi (FR il y a 4 jours), AOL-Time Warner (2 FR en novembre), Atari E.T. (saturé FR).
