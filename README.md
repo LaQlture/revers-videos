@@ -87,3 +87,6 @@ Phrases entières de 2 à 6 mots écrites à la main par épisode (`SUB_PHRASES`
 
 ## DA d'ouverture (02/12)
 Chaque vidéo commence par un gros chiffre écrit en titre (ex. « 135 millions de dollars »). Ce titre sert de sous-titre pour la 1re phrase (`SUB_TITLE_FIRST = True`) ; les sous-titres commencent à la phrase suivante.
+
+## DA officielle depuis l'épisode n°5 (02/12)
+Style illustré minimaliste « Papier » : fond crème, illustrations au trait noir avec aplats doux (sable, bleu ciel, rose, vert menthe, jaune), rouge = perte, vert = réussite. Une illustration par plan (2–5 s), pas d'image IA, pas d'écrit en incrustation hors titre d'ouverture. Code : `episodes/ep05-boo/slides_riche.py` + `make_video.py`.

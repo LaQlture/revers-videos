@@ -55,3 +55,5 @@ Rejetés ce soir : Segway (saturé FR + EN viral), Quibi (FR il y a 4 jours), AO
 | 08/12 | n°10 | Quibi | streaming |
 | 09/12 | n°11 | Friendster | réseau social (espacé de MySpace) |
 Prochain contrôle : à la demande de l'utilisateur, avant le 10/12.
+
+- 02/12 : n°5 Boo.com produit en **nouvelle DA « illustré minimaliste »** (fond crème, trait noir + aplats doux, titre chiffre d'ouverture, sous-titres en phrases). DA retenue pour tous les prochains épisodes.
