@@ -149,6 +149,66 @@ def draw_subtitle(canvas, chunks, t, y_center=1330):
             return
 
 
+# ---------------------------------------------------------------- style « v2 » (test du 02/12, issu de l'analyse de la niche)
+STYLE2 = False
+F_SUB2 = None
+SUB_COLORS = {}  # mot (minuscule, sans ponctuation) -> couleur ; défini par l'épisode
+
+
+def _key(w):
+    return re.sub(r"[^\w$€%]", "", w.lower())
+
+
+def draw_subtitle_v2(canvas, chunks, t, y_center=1310):
+    """1 à 2 mots, plus gros, couleur selon le sens (vert = gain, rouge = perte), sinon blanc."""
+    for s, e, ws in chunks:
+        if s <= t < e:
+            p = ease_out_back((t - s) / 0.16)
+            space = F_SUB2.getlength(" ") + 24
+            widths = [F_SUB2.getlength(w["w"]) for w in ws]
+            total = sum(widths) + space * (len(ws) - 1)
+            scale = min(1.0, 760 / total)
+            x = SUB_CX - total * scale / 2
+            for w, wd in zip(ws, widths):
+                col = SUB_COLORS.get(_key(w["w"]), WHITE)
+                if col == WHITE and re.search(r"\d", w["w"]):
+                    col = YELLOW
+                spr = text_sprite(w["w"], F_SUB2, col, stroke=10)
+                sc = scale * (0.8 + 0.2 * p)
+                if abs(sc - 1) > 0.01:
+                    spr = spr.resize((max(1, int(spr.width * sc)), max(1, int(spr.height * sc))), Image.BILINEAR)
+                cx = x + wd * scale / 2
+                canvas.alpha_composite(spr, (int(cx - spr.width / 2), int(y_center - spr.height / 2)))
+                x += (wd + space) * scale
+            return
+
+
+def title_box(canvas, text, t, t_end=3.4, y=330):
+    """Titre d'ouverture : boîte blanche, texte noir, 1 à 2 lignes, visible dès la 1re image."""
+    if t > t_end + 0.3:
+        return
+    fade = 1 - clamp((t - t_end) / 0.3)
+    f = F("Inter-ExtraBold.otf", 58)
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        test = (cur + " " + w).strip()
+        if f.getlength(test) > 760 and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = test
+    lines.append(cur)
+    lh = 72
+    bw = max(f.getlength(l) for l in lines) + 70
+    bh = lh * len(lines) + 44
+    box = Image.new("RGBA", (int(bw), int(bh)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(box)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), radius=26, fill=(255, 255, 255, int(250 * fade)))
+    for i, l in enumerate(lines):
+        d.text((bw / 2, 22 + lh * i + lh / 2), l, font=f, fill=(12, 12, 16, int(255 * fade)), anchor="mm")
+    canvas.alpha_composite(box, (int(SUB_CX - bw / 2), int(y)))
+
+
 # ---------------------------------------------------------------- fonds
 class ImageBG:
     def __init__(self, path, pan=(0.2, 0.8), zoom=(1.08, 1.18), gray=0.0, dark=0.35, warm=None, pan_y=0.5):
@@ -526,7 +586,7 @@ def whoosh(sr=44100, dur=0.45, seed=1):
 
 def build_audio(ep_dir, total, sfx_times, music_db=-29):  # -29 dB = musique à 50 % (demande du 01/12)
     voice = os.path.join(ep_dir, "assets", "voice.mp3")
-    vwav = os.path.join(ep_dir, "work", "voice44.wav")
+    vwav = os.path.join(ep_dir, WORK, "voice44.wav")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", voice, "-ac", "1", "-ar", "44100", vwav], check=True)
     with wave.open(vwav) as wf:
         v = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
@@ -550,7 +610,7 @@ def build_audio(ep_dir, total, sfx_times, music_db=-29):  # -29 dB = musique à 
             mix[i0:i0 + L] += s[:L]
     peak = np.abs(mix).max()
     mix = mix / peak * 0.89
-    out = os.path.join(ep_dir, "work", "mix.wav")
+    out = os.path.join(ep_dir, WORK, "mix.wav")
     pcm = (mix * 32767).astype(np.int16)
     with wave.open(out, "w") as w:
         w.setnchannels(1)
@@ -562,20 +622,27 @@ def build_audio(ep_dir, total, sfx_times, music_db=-29):  # -29 dB = musique à 
 
 # ---------------------------------------------------------------- principal
 NOSUBS = False
+WORK = "work"  # dossier de travail ; "work_v2" pour la version --v2 (rendus en parallèle)
 
 
 def main():
     ep_dir = sys.argv[1]
     global NOSUBS
     NOSUBS = "--nosubs" in sys.argv  # test : vidéo sans sous-titres
+    global STYLE2, F_SUB2, SUB_COLORS
+    STYLE2 = "--v2" in sys.argv  # test : nouvelle ouverture + sous-titres v2
+    global WORK
+    WORK = "work_v2" if STYLE2 else "work"
+    F_SUB2 = F("Inter-Black.otf", 108)
     spec = importlib.util.spec_from_file_location("episode", os.path.join(ep_dir, "episode.py"))
     ep = importlib.util.module_from_spec(spec)
     sys.modules["render_story"] = sys.modules[__name__]
     spec.loader.exec_module(ep)
     words = load_words(os.path.join(ep_dir, "words.json"), ep.FIXES)
-    chunks = chunk_words(words)
+    chunks = chunk_words(words, 12, 2) if STYLE2 else chunk_words(words)
+    SUB_COLORS = getattr(ep, "SUB_COLORS", {})
     total = ep.TOTAL
-    os.makedirs(os.path.join(ep_dir, "work"), exist_ok=True)
+    os.makedirs(os.path.join(ep_dir, WORK), exist_ok=True)
     grains = make_grain()
     bgs = {k: v() for k, v in ep.BACKGROUNDS.items()}
 
@@ -593,8 +660,10 @@ def main():
         else:
             canvas = Image.new("RGBA", (W, H), (0, 0, 0, 255))
         ep.overlays(canvas, t)
+        if STYLE2 and getattr(ep, "TITLE", None):
+            title_box(canvas, ep.TITLE, t)
         if not NOSUBS:
-            draw_subtitle(canvas, chunks, t)
+            (draw_subtitle_v2 if STYLE2 else draw_subtitle)(canvas, chunks, t)
         g = grains[int(t * FPS) % len(grains)]
         rgb = canvas.convert("RGB")
         rgb = Image.blend(rgb, Image.merge("RGB", (g, g, g)), 0.06)
@@ -603,7 +672,7 @@ def main():
     if "--frames" in sys.argv:
         for x in sys.argv[sys.argv.index("--frames") + 1].split(","):
             T = float(x)
-            p = os.path.join(ep_dir, "work", f"preview_{T:05.2f}.jpg")
+            p = os.path.join(ep_dir, WORK, f"preview_{T:05.2f}.jpg")
             frame_at(T).save(p, quality=90)
             print(p)
         return
@@ -611,8 +680,8 @@ def main():
     files = []
     for si, (s, e, _) in enumerate(ep.SCENES):
         f0, f1 = int(round(s * FPS)), int(round(e * FPS))
-        final = os.path.join(ep_dir, "work", f"scene_{si:02d}.mp4")
-        tmp = os.path.join(ep_dir, "work", f"scene_{si:02d}.tmp.mp4")
+        final = os.path.join(ep_dir, WORK, f"scene_{si:02d}.mp4")
+        tmp = os.path.join(ep_dir, WORK, f"scene_{si:02d}.tmp.mp4")
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "19", "-preset", "veryfast",
                "-pix_fmt", "yuv420p", "-r", str(FPS), tmp]
@@ -625,15 +694,17 @@ def main():
         os.replace(tmp, final)
         files.append(final)
         print(f"scène {si + 1}/{len(ep.SCENES)}", flush=True)
-    lst = os.path.join(ep_dir, "work", "list.txt")
+    lst = os.path.join(ep_dir, WORK, "list.txt")
     open(lst, "w").writelines(f"file '{os.path.abspath(f)}'\n" for f in files)
-    silent = os.path.join(ep_dir, "work", "video.mp4")
+    silent = os.path.join(ep_dir, WORK, "video.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent],
                    check=True)
     mix = build_audio(ep_dir, total, ep.SFX)
     out = os.path.join(ep_dir, ep.OUTPUT)
     if NOSUBS:
         out = out.replace(".mp4", "_sans-sous-titres.mp4")
+    if STYLE2:
+        out = out.replace(".mp4", "_v2.mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", silent, "-i", mix, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
                    check=True)
