@@ -419,7 +419,8 @@ SUBCOL = {"dépensés": RED, "impossible": RED, "ambitieux": GRN, "3d": GRN, "pr
           "davance": GRN}
 
 def subtitle(p, txt, cy=1330):
-    f = F("InterDisplay-Bold.otf", 80)
+    size = 80
+    f = F("InterDisplay-Bold.otf", size)
     words = txt.split(" ")
     lines, cur = [], []
     for w in words:  # 2 lignes max, coupure équilibrée
@@ -434,6 +435,8 @@ def subtitle(p, txt, cy=1330):
             m = max(p.d.textlength(a, font=f), p.d.textlength(b, font=f))
             if best is None or m < best[0]: best = (m, k)
         lines = [words[:best[1]], words[best[1]:]]
+    while max(p.d.textlength(" ".join(l), font=f) / S for l in lines) > SUB_MAXW and size > 56:  # jamais hors zone
+        size -= 4; f = F("InterDisplay-Bold.otf", size)
     for li, ln in enumerate(lines):
         y = cy + (li - (len(lines) - 1) / 2) * 96
         tw = p.d.textlength(" ".join(ln), font=f) / S

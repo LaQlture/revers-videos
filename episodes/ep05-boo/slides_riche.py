@@ -240,22 +240,308 @@ def r08(p):
     p.poly([(x - 18, y - 2), (x + 10, y - 18), (x + 8, y + 14)], fill=RED, c=RED, w=2)
     sparkle(p, sx1 - 40, sy0 + 40, 14, (240, 244, 248)); sparkle(p, sx0 + 50, sy1 - 40, 10, (240, 244, 248))
 
-PLANS = [(t0, t1, f) for (t0, t1, _), f in zip(M.PLANS[:8], [r01, r02, r03, r04, r05, r06, r07, r08])]
+WHITE = (250, 248, 244)
+
+def cursor(p, x, y, s=1.0):
+    pts = [(0, 0), (0, 70), (18, 54), (32, 84), (44, 78), (30, 50), (54, 50)]
+    p.poly([(x + a * s, y + b * s) for a, b in pts], fill=WHITE, c=INK, w=4)
+
+def phone(p, cx, cy, h=600, screen=WHITE):
+    w = h * 0.5
+    p.rect(cx - w / 2 + 12, cy - h / 2 + 12, cx + w / 2 + 12, cy + h / 2 + 12, 44, None, 0, fill=SHAD)
+    p.rect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 44, INK, 5, fill=(60, 64, 78))
+    p.rect(cx - w / 2 + 16, cy - h / 2 + 16, cx + w / 2 - 16, cy + h / 2 - 16, 32, None, 0, fill=screen)
+    p.rect(cx - 40, cy - h / 2 + 26, cx + 40, cy - h / 2 + 44, 9, None, 0, fill=(60, 64, 78))
+    return (cx - w / 2 + 16, cy - h / 2 + 60, cx + w / 2 - 16, cy + h / 2 - 30)
+
+def r09(p):
+    blob(p, CX, CY - 20, 330); desk(p, 940)
+    sx0, sy0, sx1, sy1 = crt(p, CX, 690, 560); keyboard(p, CX - 10, 938, 320)
+    p.rect(sx0 + 8, sy0 + 8, sx1 - 8, sy0 + 44, 10, None, 0, fill=BLUE2)
+    p.rect(sx0 + 30, sy0 + 70, sx0 + 250, sy0 + 160, 30, INK, 4, fill=PINK)
+    p.poly([(sx0 + 70, sy0 + 156), (sx0 + 60, sy0 + 190), (sx0 + 100, sy0 + 156)], fill=PINK, c=None)
+    p.line([(sx0 + 70, sy0 + 160), (sx0 + 60, sy0 + 190), (sx0 + 100, sy0 + 160)], INK, 4)
+    for k in range(3): p.circle(sx0 + 95 + k * 40, sy0 + 115, 8, None, 0, fill=RED)
+    tshirt(p, sx1 - 120, sy1 - 95, 0.62, YEL)
+    cursor(p, sx1 - 80, sy1 - 50, 1.0)
+    for k in range(3):
+        a = math.radians(200 + k * 35)
+        p.line([(sx1 - 82 + 26 * math.cos(a), sy1 - 52 + 26 * math.sin(a)), (sx1 - 82 + 46 * math.cos(a), sy1 - 52 + 46 * math.sin(a))], INK, 4)
+
+def r10(p):
+    blob(p, CX, CY - 40, 300)
+    p.line([(CX - 280, 400), (CX + 280, 400)], INK, 10)
+    for x in (CX - 280, CX + 280): p.rect(x - 14, 380, x + 14, 420, 6, INK, 4, fill=GREY2)
+    hanger(p, CX, 450, 1.0); tshirt(p, CX, 600, 1.55, PINK)
+    p.line([(CX + 80, 520), (CX + 175, 600)], INK, 3)
+    p.poly([(CX + 150, 590), (CX + 250, 590), (CX + 275, 632), (CX + 250, 674), (CX + 150, 674)], fill=YEL, c=INK, w=5)
+    p.circle(CX + 172, 632, 9, INK, 4, fill=WHITE)
+    shadow(p, CX, 1075, 230)
+    p.poly([(CX - 200, 1070), (CX + 200, 1070), (CX + 170, 930), (CX - 170, 930)], fill=SAND, c=INK, w=5)
+    p.rect(CX - 120, 860, CX + 120, 925, 10, INK, 5, fill=(60, 70, 64))
+    p.text((CX + 96, 893), "0", p.F("InterDisplay-Bold.otf", 46), (255, 120, 120), "rm")
+    for r in range(2):
+        for k in range(5): p.rect(CX - 140 + k * 58, 960 + r * 46, CX - 100 + k * 58, 990 + r * 46, 6, INK, 3, fill=WHITE)
+
+def r11(p):
+    blob(p, CX - 60, CY, 280)
+    mx, my = CX - 170, CY
+    p.poly([(mx - 90, my - 50), (mx, my - 60), (mx + 200, my - 170), (mx + 200, my + 170), (mx, my + 60), (mx - 90, my + 50)], fill=RED)
+    p.arc(mx + 200, my, 28, 170, 0, 360, INK, 5)
+    p.rect(mx - 140, my - 52, mx - 90, my + 52, 12, INK, 5, fill=GREY)
+    p.poly([(mx - 40, my + 55), (mx - 20, my + 165), (mx + 30, my + 165), (mx + 20, my + 60)], fill=GREY2)
+    for dx, dy, a in [(330, -200, -18), (370, 0, 6), (310, 190, 20), (480, -110, -8), (460, 130, 14)]:
+        bill(p, mx + dx, my + dy, 0.72, a)
+    for k in range(3): p.arc(mx + 230, my, 30 + k * 26, 70 + k * 44, -40, 40, INK, 4)
+
+def r12(p):
+    p.circle(CX, CY - 20, 330, None, 0, fill=(214, 226, 236))
+    for x, y, w in [(250, 560, 160), (700, 900, 200), (420, 960, 120)]:
+        p.rect(x, y, x + w, y + 44, 22, None, 0, fill=WHITE)
+    pts = [(200, 760), (300, 730), (740, 700), (900, 690), (960, 705), (900, 720), (740, 740), (340, 790), (220, 800)]
+    p.poly(pts, fill=WHITE)
+    p.poly([(420, 735), (640, 710), (760, 860), (720, 870)], fill=GREY)
+    p.poly([(280, 735), (340, 600), (380, 600), (370, 730)], fill=GREY)
+    p.line([(420, 728), (820, 704)], BLUE2, 6)
+    for k in range(3): p.line([(180, 750 + k * 18), (100, 750 + k * 18)], RED, 4)
+
+def r13(p):
+    blob(p, CX, CY, 320)
+    shadow(p, CX, 995, 330)
+    p.rect(CX - 300, 640, CX - 250, 990, 12, INK, 5, fill=SAND2)
+    p.rect(CX - 300, 640, CX - 140, 840, 30, INK, 5, fill=SAND)
+    p.rect(CX - 250, 820, CX + 300, 900, 14, INK, 5, fill=WHITE)
+    p.poly([(CX - 120, 830), (CX + 300, 830), (CX + 300, 935), (CX - 80, 935)], fill=BLUE)
+    p.rect(CX - 230, 770, CX - 110, 830, 26, INK, 5, fill=WHITE)
+    p.rect(CX + 260, 760, CX + 300, 990, 10, INK, 5, fill=SAND2)
+    for k in range(5): star(p, CX - 220 + k * 110, 520, 44, YEL)
+    p.line([(CX, 380), (CX, 430)], INK, 4)
+    for k in range(3): p.arc(CX - 60 + k * 60, 440, 28, 18, 0, 180, YEL, 6)
+
+def star(p, cx, cy, r, fill):
+    pts = [(cx + (r if i % 2 == 0 else r * 0.45) * math.cos(math.radians(-90 + i * 36)),
+            cy + (r if i % 2 == 0 else r * 0.45) * math.sin(math.radians(-90 + i * 36))) for i in range(10)]
+    p.poly(pts, fill=fill, c=INK, w=4)
+
+def r14(p):
+    blob(p, CX, CY - 80, 300)
+    sx0, sy0, sx1, sy1 = crt(p, CX, CY - 80, 460, screen=LGRN)
+    p.rect(sx0 + 60, (sy0 + sy1) / 2 - 30, sx1 - 60, (sy0 + sy1) / 2 + 30, 30, INK, 4, fill=WHITE)
+    p.line([(CX - 20, (sy0 + sy1) / 2), (CX - 4, (sy0 + sy1) / 2 + 14), (CX + 24, (sy0 + sy1) / 2 - 14)], GRN, 6)
+    ry = CY + 250
+    p.line([(CX - 340, ry), (CX - 26, ry - 6)], RED, 14); p.line([(CX - 26, ry - 6), (CX - 50, ry + 44)], RED, 10)
+    p.line([(CX + 26, ry + 6), (CX + 340, ry)], RED, 14); p.line([(CX + 26, ry + 6), (CX + 56, ry + 48)], RED, 10)
+    sx_, sy_ = CX, ry + 10
+    p.line([(sx_ - 70, sy_ - 70), (sx_ + 20, sy_ + 20)], GREY2, 10); p.line([(sx_ + 70, sy_ - 70), (sx_ - 20, sy_ + 20)], GREY2, 10)
+    p.circle(sx_ - 40, sy_ + 52, 26, INK, 5, fill=YEL); p.circle(sx_ + 40, sy_ + 52, 26, INK, 5, fill=YEL)
+    cx2, cy2 = sx1 + 60, sy0 - 10
+    p.rect(cx2 - 65, cy2 - 55, cx2 + 65, cy2 + 65, 14, INK, 4, fill=WHITE)
+    p.rect(cx2 - 65, cy2 - 55, cx2 + 65, cy2 - 20, 14, None, 0, fill=RED)
+    p.line([(cx2 - 40, cy2 + 45), (cx2 + 40, cy2 - 5)], INK, 4)
+
+def r15(p):
+    blob(p, CX, CY + 20, 320)
+    p.poly([(CX + 12, CY - 218), (CX + 272, CY + 222), (CX - 248, CY + 222)], fill=SHAD, c=None)
+    p.poly([(CX, CY - 230), (CX + 260, CY + 210), (CX - 260, CY + 210)], fill=YEL, c=INK, w=8)
+    p.line([(CX, CY - 80), (CX, CY + 70)], INK, 24); p.circle(CX, CY + 135, 17, None, 0, fill=INK)
+
+def r16(p):
+    blob(p, CX, CY + 20, 330)
+    p.line([(120, 900), (960, 900)], INK, 5)
+    p.poly([(170, 900), (410, 900), (380, 790), (200, 790)], fill=RED)
+    p.circle(290, 848, 34, INK, 5, fill=WHITE); p.circle(290, 848, 8, None, 0, fill=INK)
+    p.arc(290, 780, 120, 46, 180, 360, INK, 18)
+    p.rect(150, 760, 210, 796, 14, None, 0, fill=INK); p.rect(370, 760, 430, 796, 14, None, 0, fill=INK)
+    p.rect(470, 840, 700, 900, 16, INK, 5, fill=GREY)
+    for k in range(4): p.circle(510 + k * 34, 870, 7, None, 0, fill=GRN if k < 2 else GREY2)
+    for k in range(3): p.arc(585, 820, 24 + k * 22, 24 + k * 22, 220, 320, RED, 4)
+    sx = crt(p, 800, 620, 300)
+    p.line([(410, 880), (470, 875)], INK, 4)
+    p.line([(700, 870), (800, 870), (800, 785)], INK, 4)
+
+def r17(p):
+    blob(p, CX, CY + 40, 320)
+    cx, cy = CX - 60, CY + 60
+    p.poly([(cx - 150, cy + 150), (cx + 250, cy + 150), (cx + 290, cy + 110), (cx + 240, cy + 50), (cx + 160, cy + 60), (cx - 150, cy + 80)], fill=LGRN)
+    p.circle(cx, cy, 155, INK, 6, fill=SAND)
+    for k in range(3): p.arc(cx, cy, 120 - k * 36, 120 - k * 36, 180 + k * 40, 540 - k * 10, SAND2, 8)
+    p.line([(cx + 220, cy + 70), (cx + 230, cy - 40)], INK, 5); p.line([(cx + 250, cy + 70), (cx + 290, cy - 30)], INK, 5)
+    p.circle(cx + 230, cy - 46, 10, None, 0, fill=INK); p.circle(cx + 293, cy - 36, 10, None, 0, fill=INK)
+    p.line([(cx - 400, cy + 152), (cx + 420, cy + 152)], INK, 4)
+    p.dashed([(cx - 360, cy + 130), (cx - 170, cy + 130)], RED, 5)
+
+def r18(p):
+    blob(p, CX, CY, 320)
+    desk(p, 1000, 240, 840)
+    sx0, sy0, sx1, sy1 = crt(p, CX, 870, 300)
+    p.poly([(CX - 170, 700), (CX + 170, 700), (CX + 130, 480), (CX - 130, 480)], fill=(70, 74, 86))
+    p.arc(CX, 470, 80, 70, 180, 360, INK, 10)
+    p.text((CX, 600), "3D", p.F("InterDisplay-Black.otf", 92), YEL)
+    for k in (-1, 1): p.line([(CX + k * 190, 740), (CX + k * 215, 780)], INK, 5)
+
+def r19(p):
+    blob(p, CX, CY - 20, 330); desk(p, 940)
+    sx0, sy0, sx1, sy1 = crt(p, CX, 690, 560); keyboard(p, CX - 10, 938, 320)
+    my = (sy0 + sy1) / 2
+    p.rect(sx0 + 40, my - 24, sx1 - 40, my + 24, 24, INK, 4, fill=WHITE)
+    p.rect(sx0 + 47, my - 17, sx0 + 47 + (sx1 - sx0 - 94) * 0.14, my + 17, 17, None, 0, fill=RED)
+    hx, hy = CX, sy0 - 120
+    p.rect(hx - 55, hy - 75, hx + 55, hy - 60, 6, INK, 4, fill=SAND2); p.rect(hx - 55, hy + 60, hx + 55, hy + 75, 6, INK, 4, fill=SAND2)
+    p.poly([(hx - 40, hy - 60), (hx + 40, hy - 60), (hx + 4, hy), (hx + 40, hy + 60), (hx - 40, hy + 60), (hx - 4, hy)], fill=WHITE, c=INK, w=4)
+    p.poly([(hx - 30, hy - 52), (hx + 30, hy - 52), (hx, hy - 12)], fill=SAND, c=None)
+    p.poly([(hx - 12, hy + 50), (hx + 12, hy + 50), (hx, hy + 38)], fill=SAND, c=None)
+
+def r20(p):
+    blob(p, CX, CY, 320)
+    shadow(p, CX, CY + 225, 200)
+    p.rect(CX - 230, CY - 230, CX + 230, CY + 130, 40, INK, 6, fill=WHITE)
+    p.rect(CX - 195, CY - 195, CX + 195, CY + 60, 18, INK, 4, fill=(70, 76, 92))
+    p.poly([(CX - 50, CY + 130), (CX - 80, CY + 220), (CX + 80, CY + 220), (CX + 50, CY + 130)], fill=GREY)
+    p.line([(CX - 70, CY - 140), (CX + 70, CY)], RED, 16); p.line([(CX + 70, CY - 140), (CX - 70, CY)], RED, 16)
+
+def r21(p):
+    blob(p, CX - 40, CY, 300)
+    cx, cy = CX - 60, CY + 20
+    for k, (dx, col) in enumerate([(-60, BLUE), (10, PINK), (80, YEL)]):
+        p.rect(cx + dx - 40, cy - 140, cx + dx + 30, cy - 70, 6, INK, 4, fill=col)
+    p.poly([(cx - 125, cy - 70), (cx + 170, cy - 70), (cx + 140, cy + 20), (cx - 100, cy + 20)], fill=GREY)
+    p.line([(cx - 190, cy - 120), (cx - 140, cy - 120), (cx - 90, cy + 60), (cx + 130, cy + 60)], INK, 6)
+    p.circle(cx - 70, cy + 105, 22, INK, 6, fill=WHITE); p.circle(cx + 110, cy + 105, 22, INK, 6, fill=WHITE)
+    shadow(p, cx + 20, cy + 135, 170, 14)
+    p.dashed([(cx + 170, cy + 130), (cx + 290, cy + 120), (cx + 390, cy + 80)], RED, 5)
+    p.line([(cx + 360, cy + 65), (cx + 395, cy + 78), (cx + 378, cy + 112)], RED, 5)
+
+def r22(p):
+    blob(p, CX, CY, 320)
+    p.poly([(CX - 170, 520), (CX + 170, 520), (CX + 130, 880), (CX - 130, 880)], fill=GREY)
+    p.line([(CX - 150, 600), (CX + 160, 600)], GREY2, 6); p.line([(CX - 140, 760), (CX + 145, 760)], GREY2, 6)
+    p.arc(CX, 520, 170, 150, 180, 360, INK, 6)
+    bill(p, CX - 40, 500, 0.7, -14); bill(p, CX + 70, 510, 0.7, 10)
+    p.arc(CX, 520, 170, 34, 0, 180, INK, 5)
+    for k, (dx, a) in enumerate([(-80, -10), (40, 16), (-10, 4)]):
+        p.circle(CX + dx, 860, 10, None, 0, fill=RED)
+        bill(p, CX + dx + k * 10, 960 + k * 60, 0.6, a)
+
+def r23(p):
+    p.rect(110, 500, 970, 1130, 30, INK, 5, fill=WHITE)
+    for k in range(5): p.line([(150, 580 + k * 120), (930, 580 + k * 120)], (232, 228, 220), 3)
+    pts = [(150, 980), (280, 930), (400, 860), (520, 760), (610, 700), (660, 690), (710, 760), (770, 930), (830, 1060)]
+    p.poly(pts[:6] + [(660, 1080), (150, 1080)], fill=(218, 236, 222), c=None)
+    p.line(pts[:6], INK, 7); p.line(pts[5:], RED, 7)
+    p.circle(830, 1060, 16, None, 0, fill=RED)
+
+def r24(p):
+    blob(p, CX, CY, 320)
+    p.rect(CX - 300, 470, CX + 300, 1020, 10, INK, 6, fill=GREY)
+    for k in range(9): p.line([(CX - 290, 520 + k * 55), (CX + 290, 520 + k * 55)], GREY2, 5)
+    for k in range(6):
+        p.poly([(CX - 340 + k * 113, 410), (CX - 340 + (k + 1) * 113, 410), (CX - 340 + (k + 1) * 113, 470), (CX - 340 + k * 113, 470)],
+               fill=RED if k % 2 == 0 else WHITE, c=None)
+    p.rect(CX - 340, 410, CX + 340, 470, 4, INK, 5)
+    p.rect(CX - 80, 740, CX + 80, 870, 16, INK, 6, fill=YEL)
+    p.arc(CX, 740, 55, 70, 180, 360, INK, 10)
+    p.circle(CX, 795, 12, None, 0, fill=INK); p.line([(CX, 800), (CX, 835)], INK, 6)
+
+def r25(p):
+    p.rect(150, 400, 930, 1110, 30, INK, 5, fill=WHITE)
+    p.line([(220, 1040), (860, 1040)], INK, 5)
+    p.rect(300, 470, 480, 1040, 14, INK, 5, fill=BLUE)
+    p.rect(620, 1022, 800, 1040, 6, INK, 4, fill=RED)
+    p.dashed([(480, 470), (700, 470), (710, 1000)], GREY2, 4)
+
+def r26(p):
+    blob(p, CX, CY, 320)
+    for col, w in ((INK, 46), (YEL, 30)):
+        p.arc(CX, CY, 190, 190, 180, 360, col, w)
+        p.line([(CX - 190, CY), (CX - 190, CY + 230)], col, w)
+        p.line([(CX + 190, CY), (CX + 190, CY + 120)], col, w)
+    p.poly([(CX + 110, CY + 120), (CX + 270, CY + 120), (CX + 190, CY + 250)], fill=RED, c=INK, w=6)
+
+def r27(p):
+    blob(p, CX, CY, 320)
+    sx0, sy0, sx1, sy1 = phone(p, CX, CY, 620)
+    p.rect(sx0 + 20, sy0 + 10, sx1 - 20, sy0 + 230, 20, None, 0, fill=(244, 236, 226))
+    tshirt(p, CX, sy0 + 125, 0.85, PINK)
+    p.line([(sx0 + 24, sy0 + 270), (sx0 + 170, sy0 + 270)], INK, 6); p.line([(sx0 + 24, sy0 + 305), (sx0 + 110, sy0 + 305)], GREY2, 6)
+    p.rect(sx0 + 24, sy1 - 90, sx1 - 24, sy1 - 30, 30, INK, 4, fill=GRN)
+    p.line([(CX - 18, sy1 - 60), (CX - 4, sy1 - 46), (CX + 22, sy1 - 74)], WHITE, 6)
+    cursor(p, sx1 - 50, sy1 - 70, 0.9)
+
+def r28(p):
+    blob(p, CX, CY, 320)
+    sx0, sy0, sx1, sy1 = phone(p, CX, CY, 620)
+    p.arc(CX, sy0 + 250, 120, 34, 180, 360, GREY2, 5)
+    jacket(p, CX, sy0 + 190, 0.85, SAND)
+    p.arc(CX, sy0 + 250, 120, 34, 15, 165, GRN, 6)
+    p.circle(sx1 + 40, sy0 - 10, 48, INK, 5, fill=LGRN)
+    p.line([(sx1 + 18, sy0 - 10), (sx1 + 34, sy0 + 8), (sx1 + 64, sy0 - 28)], INK, 7)
+
+def r29(p):
+    blob(p, CX, CY, 330)
+    crt(p, CX - 210, CY, 300, screen=GREY)
+    sx0, sy0, sx1, sy1 = phone(p, CX + 250, CY, 420)
+    jacket(p, CX + 250, CY - 20, 0.55, SAND)
+    p.arc(CX + 250, CY + 30, 80, 22, 15, 165, GRN, 5)
+    p.dashed([(CX - 30, CY), (CX + 120, CY)], RED, 6)
+    p.line([(CX + 100, CY - 22), (CX + 125, CY), (CX + 100, CY + 22)], RED, 6)
+
+def r30(p):
+    blob(p, CX - 40, CY, 320)
+    p.rect(CX - 95, CY - 270, CX - 25, CY - 225, 10, INK, 5, fill=GREY2)
+    p.circle(CX - 50, CY + 10, 215, None, 0, fill=SHAD)
+    p.circle(CX - 60, CY, 215, INK, 7, fill=GREY)
+    p.circle(CX - 60, CY, 180, INK, 4, fill=WHITE)
+    for k in range(12):
+        a = math.radians(k * 30)
+        p.line([(CX - 60 + 150 * math.cos(a), CY + 150 * math.sin(a)), (CX - 60 + 168 * math.cos(a), CY + 168 * math.sin(a))], INK, 4)
+    p.pie(CX - 60, CY, 140, -90, -20, PINK)
+    p.line([(CX - 60, CY), (CX - 60 + 140 * math.cos(math.radians(-20)), CY + 140 * math.sin(math.radians(-20)))], RED, 8)
+    p.circle(CX - 60, CY, 12, None, 0, fill=INK)
+    bubble(p, CX + 230, CY + 220, 210, BLUE)
+
+def r31(p):
+    p.circle(CX, 690, 230, None, 0, fill=BLOB)
+    p.text((CX, 690), "REVERS", F("InterDisplay-Black.otf", 110))
+    p.line([(CX - 60, 770), (CX + 60, 770)], RED, 6)
+    pts = [(520 + 380 * (i / 40), 1215 - 117 * math.sin((i / 40) * math.pi / 2) ** 0.7) for i in range(41)]
+    for i in range(0, 40, 3): p.line(pts[i:i + 2], RED, 8)
+    p.line([(860, 1072), (897, 1098), (860, 1124)], RED, 8)
+
+FUNCS = [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22,
+         r23, r24, r25, r26, r27, r28, r29, r30, r31]
+SCALE = {"r01": 1.0, "r04": 1.0, "r05": 1.0, "r06": 1.05, "r07": 1.15, "r12": 1.0, "r16": 1.0, "r23": 1.0, "r25": 1.0,
+         "r31": 1.0, "r29": 1.1, "r10": 1.05, "r11": 1.05, "r13": 1.1, "r24": 1.05, "r22": 1.1, "r18": 1.05}
+
+PLANS = [(t0, t1, f) for (t0, t1, _), f in zip(M.PLANS, FUNCS)]
+
+def draw_plan(fn):
+    p = Pen(); p.k = SCALE.get(fn.__name__, 1.1); fn(p); p.k = 1.0
+    return p
 
 if __name__ == "__main__":
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "work_riche"); os.makedirs(out, exist_ok=True)
-    ims = []
+    HERE = os.path.dirname(os.path.abspath(__file__))
+    out = os.path.join(HERE, "work_riche"); os.makedirs(out, exist_ok=True)
+    SUBS = M.R.chunk_from_phrases(M.R.load_words(os.path.join(HERE, "words.json"), M.ep.FIXES), M.ep.SUB_PHRASES)
+    base = {}
     for n, (t0, t1, fn) in enumerate(PLANS, 1):
-        p = Pen(); p.k = {"r01": 1.0, "r04": 1.0, "r05": 1.0, "r06": 1.05, "r07": 1.15}.get(fn.__name__, 1.1)
-        fn(p); p.k = 1.0; M.subtitle(p, M.sub_at(t0, t1))
-        im = p.im.resize((M.W, M.H), Image.LANCZOS); im.save(os.path.join(out, f"plan_{n:02d}.jpg"), quality=92)
-        ims.append((n, t0, t1, im))
-    tw, th = 360, 640
-    sh = Image.new("RGB", (4 * tw + 5 * 20, 2 * (th + 60) + 20), (250, 249, 246)); d = ImageDraw.Draw(sh)
-    for i, (n, t0, t1, im) in enumerate(ims):
-        x, y = 20 + (i % 4) * (tw + 20), 20 + (i // 4) * (th + 60)
-        d.text((x, y + 8), f"Plan {n}  ·  {t0:.1f}–{t1:.1f} s", font=ImageFont.truetype(M.FI + "Inter-Bold.otf", 22), fill=INK)
-        sh.paste(im.resize((tw, th), Image.LANCZOS), (x, y + 44))
-        d.rectangle((x, y + 44, x + tw - 1, y + 44 + th - 1), outline=(205, 198, 186))
-    sh.save(os.path.join(out, "planche_riche_1.jpg"), quality=92)
-    print("ok")
+        base[n] = draw_plan(fn).im.copy()
+    frames = []
+    for k, (s0, e0, ph) in enumerate(SUBS, 1):  # une image par sous-titre, sur le plan où il apparaît
+        mid = (s0 + e0) / 2
+        n = next(i for i, (t0, t1, _) in enumerate(PLANS, 1) if t0 <= mid < t1)
+        p = Pen(); p.im = base[n].copy(); p.d = ImageDraw.Draw(p.im); M.subtitle(p, ph)
+        im = p.im.resize((M.W, M.H), Image.LANCZOS)
+        im.save(os.path.join(out, f"st_{k:02d}_plan{n:02d}.jpg"), quality=90)
+        frames.append((k, n, s0, e0, ph, im))
+    tw, th, cols, rows = 300, 533, 4, 3
+    for b in range(0, len(frames), cols * rows):
+        grp = frames[b:b + cols * rows]
+        sh = Image.new("RGB", (cols * tw + (cols + 1) * 18, rows * (th + 64) + 18), (250, 249, 246)); d = ImageDraw.Draw(sh)
+        for i, (k, n, s0, e0, ph, im) in enumerate(grp):
+            x, y = 18 + (i % cols) * (tw + 18), 18 + (i // cols) * (th + 64)
+            d.text((x, y + 6), f"Sous-titre {k} · plan {n}", font=ImageFont.truetype(M.FI + "Inter-Bold.otf", 20), fill=INK)
+            d.text((x, y + 30), f"{s0:.1f}–{e0:.1f} s", font=ImageFont.truetype(M.FI + "Inter-Regular.otf", 18), fill=(120, 116, 108))
+            sh.paste(im.resize((tw, th), Image.LANCZOS), (x, y + 56))
+            d.rectangle((x, y + 56, x + tw - 1, y + 56 + th - 1), outline=(205, 198, 186))
+        sh.save(os.path.join(out, f"planche_st_{b // (cols * rows) + 1}.jpg"), quality=90)
+    print("ok", len(frames))

@@ -31,7 +31,7 @@ SUB_PHRASES = [
     "Ce qui reste de l'entreprise", "est revendu", "moins de 2 millions de dollars.", "Le plus fou ?",
     "Aujourd'hui, acheter ses vêtements", "en ligne avec des photos", "qui tournent à 360 degrés,",
     "c'est devenu normal.", "Boo.com avait juste", "20 ans d'avance.", "Et toi,", "tu attends combien de temps",
-    "qu'une page charge", "avant d'abandonner ?", "Abonne-toi", "pour la prochaine histoire.",
+    "qu'une page charge", "avant d'abandonner ?", "Abonne-toi pour la prochaine histoire.",
 ]
 
 _G, _Rd, _Y = R.GREEN, R.RED, R.YELLOW
