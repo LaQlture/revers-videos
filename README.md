@@ -67,3 +67,11 @@ Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
 - Plus de flèche vers le bas : `R.arrow_follow(c, t0, t)` (style C validé : pointillés arrondis qui arrivent à l'horizontale sur l'avatar + « + » de TikTok, tirets qui défilent, petit rebond).
 - Calibrage iPhone : vidéo agrandie x1,33 et rognée ~54 px de chaque côté ; avatar ≈ (957, 1068), « + » ≈ (957, 1119) en pixels vidéo.
 - Zone sûre texte : x 60 → 880, y 150 → 1650. Sous-titres centrés à x = 480, largeur max 760.
+
+## YouTube Shorts (chaîne « Revers Eco », Buffer channel 6b106cd58541f09ecb21d5fd)
+- Vidéos hébergées dans `publies/` (lien raw GitHub, dépôt public) ; limite YouTube : 2 Shorts par 24 h glissantes.
+- Juicero (hors série, photos CC BY sans crédits retrouvés) : NON publié sur YouTube (décision du 02/12).
+- Rattrapage : 02/12 20 h 25-34 Webvan + Pets.com (publiés) ; 03/12 20 h 40-45 Iridium + MySpace (programmés) ;
+  04/12 ~20 h 50 : épisodes n°5 et n°6 ; 05/12 ~21 h : n°7 seul ; puis 1 Short par jour à 12 h dès le 06/12.
+- Titre YouTube : « <Sujet> : <punchline chiffrée> | Revers n°N » ; catégorie Education (27), isAiGenerated, pas pour enfants.
+- TikTok : toujours livré dans la conversation, posté à la main à 12 h.
