@@ -77,3 +77,7 @@ Voir `SUJETS.md` pour les sujets testés, rejetés et à venir.
 - TikTok : toujours livré dans la conversation, posté à la main à 12 h.
 - Validation (02/12) : chaque nouvel épisode est d'abord créé en BROUILLON Buffer (saveToDraft) et envoyé dans la conversation.
   Rien ne part sur YouTube sans le « go » de l'utilisateur ; après le go → publication immédiate (ou à l'heure prévue si la limite 2/24 h l'impose).
+
+
+## Règle des écrits à l'écran (02/12)
+Les incrustations ne répètent jamais ce que dit la voix (doublon avec les sous-titres). Elles ajoutent une info : un chiffre dérivé, un contexte, une date, un visuel (symboles, barres, chargement).
