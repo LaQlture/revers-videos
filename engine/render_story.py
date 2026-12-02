@@ -335,20 +335,24 @@ def arrow_down(canvas, t0, t, y=1520, out_t=None):
 # calibrée le 02/12/2026 sur une capture iPhone en mode spectateur : la vidéo est
 # agrandie (x1,22) et rognée d'environ 53 px de chaque côté ; avatar ≈ (957, 1069).
 # Zone sûre pour le texte : x 60 → 880, y 150 → 1650 (au-delà : boutons et légende TikTok).
-FOLLOW_TARGET = (957, 1075)
+FOLLOW_TARGET = (957, 1095)  # entre le centre de l'avatar (y≈1068) et le « + » (y≈1119)
+FOLLOW_RADIUS = 52            # rayon de l'avatar à l'écran, en pixels vidéo
 
 
-def arrow_follow(canvas, t0, t, start=(500, 1120), target=FOLLOW_TARGET, color=None):
-    """Flèche arrondie qui se dessine puis pointe vers le bouton s'abonner (à droite)."""
+def arrow_follow(canvas, t0, t, start=(480, 1235), target=FOLLOW_TARGET, color=None):
+    """Flèche arrondie qui monte depuis le bas puis arrive à l'horizontale sur l'avatar « s'abonner »."""
     dt = t - t0
     if dt < 0:
         return
     color = color or YELLOW
     p = ease_out(dt / 0.6)
-    nudge = 10 * math.sin(max(0.0, dt - 0.6) * 7)  # petit mouvement « clique ici »
+    nudge = 12 * math.sin(max(0.0, dt - 0.6) * 7)  # petit va-et-vient « clique ici »
+    head = 60
+    tipx = target[0] - FOLLOW_RADIUS - 14 + nudge
+    tipy = target[1]
     x0, y0 = start
-    x2, y2 = target[0] - 118 + nudge, target[1] + 22
-    x1, y1 = x0 + 250, y0 + 190  # point de contrôle : la courbe passe par en dessous
+    x2, y2 = tipx - head, tipy          # fin du trait
+    x1, y1 = x0 + 230, tipy             # point de contrôle à la même hauteur : arrivée horizontale
     S = 2
     im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -362,20 +366,13 @@ def arrow_follow(canvas, t0, t, start=(500, 1120), target=FOLLOW_TARGET, color=N
     if len(pts) >= 2:
         d.line(pts, fill=(0, 0, 0, 150), width=34 * S, joint="curve")
         d.line(pts, fill=color + (255,), width=22 * S, joint="curve")
-        for q in (pts[0], pts[-1]):
-            d.ellipse((q[0] - 11 * S, q[1] - 11 * S, q[0] + 11 * S, q[1] + 11 * S), fill=color + (255,))
+        q = pts[0]
+        d.ellipse((q[0] - 11 * S, q[1] - 11 * S, q[0] + 11 * S, q[1] + 11 * S), fill=color + (255,))
     if p >= 0.98:
-        u = 1.0
-        tx, ty = 2 * (1 - u) * (x1 - x0) + 2 * u * (x2 - x1), 2 * (1 - u) * (y1 - y0) + 2 * u * (y2 - y1)
-        L = math.hypot(tx, ty)
-        tx, ty = tx / L, ty / L
-        nx, ny = -ty, tx
-        hx, hy = x2 + tx * 55, y2 + ty * 55
-        tri = [(hx * S, hy * S), ((x2 + nx * 42) * S, (y2 + ny * 42) * S), ((x2 - nx * 42) * S, (y2 - ny * 42) * S)]
+        tri = [(tipx * S, tipy * S), ((x2 - 4) * S, (tipy - 44) * S), ((x2 - 4) * S, (tipy + 44) * S)]
         d.polygon(tri, fill=color + (255,), outline=(0, 0, 0, 150))
     im = im.resize((W, H), Image.LANCZOS)
     canvas.alpha_composite(im)
-
 
 def falling_chart(canvas, t0, t, y=760, out_t=None):
     dt = t - t0
