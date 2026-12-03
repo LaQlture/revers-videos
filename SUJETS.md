@@ -64,9 +64,11 @@ Prochain contrôle : à la demande de l'utilisateur, avant le 10/12.
 | n°1 | Webvan | n°1 | 02/12 20:25 |
 | n°2 | Pets.com | n°2 | 02/12 20:34 |
 | n°3 | Boo.com | n°5 | 03/12 00:52 (description encore « n°5 », à corriger dans YouTube Studio) |
-| n°4 | Netflix/Qwikster | n°6 | 03/12 12:00 (après go) |
+| n°4 | Netflix/Qwikster | n°6 | 03/12 12:00 (go donné) |
 | n°5 | Iridium | n°3 | 03/12 20:40 |
-| n°6 | MySpace | n°4 | 03/12 20:45 |
+| n°6 | MySpace | n°4 | 04/12 11:50 (décalé : Buffer limite YouTube à 3 posts par jour) |
 Test voix Eleven v4 Turbo (moitié prix) sur Netflix/Qwikster.
 
 - 03/12 : TikTok n°6 / YouTube n°4 · Netflix-Qwikster (800 000 abonnés perdus en 3 mois). Voix test eleven_turbo_v2_5 (v4 Turbo absent du connecteur) : 1 198 crédits pour ~1 200 caractères → pas moins cher que v4 via ce connecteur.
+
+Limite Buffer : 3 posts YouTube par jour calendaire (le 3e Short en 24 h passe).
