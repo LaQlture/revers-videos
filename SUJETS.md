@@ -72,3 +72,8 @@ Test voix Eleven v4 Turbo (moitié prix) sur Netflix/Qwikster.
 - 03/12 : TikTok n°6 / YouTube n°4 · Netflix-Qwikster (800 000 abonnés perdus en 3 mois). Voix test eleven_turbo_v2_5 (v4 Turbo absent du connecteur) : 1 198 crédits pour ~1 200 caractères → pas moins cher que v4 via ce connecteur.
 
 Limite Buffer : 3 posts YouTube par jour calendaire (le 3e Short en 24 h passe).
+
+## YouTube — limite réelle constatée le 03/12
+YouTube refuse un 4e Short dans les 24 h glissantes (« daily posting limit »). Planning ajusté :
+- 03/12 20:36 Netflix (n°4, version Canva) · 20:40 Iridium (n°5)
+- 04/12 11:50 MySpace (n°6) · nouvel épisode (n°7) à partir de 20:40
