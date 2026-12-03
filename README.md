@@ -90,3 +90,6 @@ Chaque vidéo commence par un gros chiffre écrit en titre (ex. « 135 millions 
 
 ## DA officielle depuis l'épisode n°5 (02/12)
 Style illustré minimaliste « Papier » : fond crème, illustrations au trait noir avec aplats doux (sable, bleu ciel, rose, vert menthe, jaune), rouge = perte, vert = réussite. Une illustration par plan (2–5 s), pas d'image IA, pas d'écrit en incrustation hors titre d'ouverture. Code : `episodes/ep05-boo/slides_riche.py` + `make_video.py`.
+
+## Voix (03/12)
+On reste sur **eleven_v4** (Lucas Doré). Test Turbo v2.5 refusé par l'utilisateur (moins bonne, et même prix via le connecteur).
