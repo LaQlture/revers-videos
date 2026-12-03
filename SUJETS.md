@@ -77,3 +77,6 @@ Limite Buffer : 3 posts YouTube par jour calendaire (le 3e Short en 24 h passe).
 YouTube refuse un 4e Short dans les 24 h glissantes (« daily posting limit »). Planning ajusté :
 - 03/12 20:36 Netflix (n°4, version Canva) · 20:40 Iridium (n°5)
 - 04/12 11:50 MySpace (n°6) · nouvel épisode (n°7) à partir de 20:40
+
+## Carrousels TikTok (test 1/jour, à comparer dans l'analyse du lundi)
+- 03/12 17:15 · c01 Blockbuster/Netflix 50 M$ (8 slides, DA papier, titre « Il a refusé de racheter Netflix pour 50 M$ »)
