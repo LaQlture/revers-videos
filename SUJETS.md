@@ -57,3 +57,14 @@ Rejetés ce soir : Segway (saturé FR + EN viral), Quibi (FR il y a 4 jours), AO
 Prochain contrôle : à la demande de l'utilisateur, avant le 10/12.
 
 - 02/12 : n°5 Boo.com produit en **nouvelle DA « illustré minimaliste »** (fond crème, trait noir + aplats doux, titre chiffre d'ouverture, sous-titres en phrases). DA retenue pour tous les prochains épisodes.
+
+## Numérotation YouTube (séparée de TikTok, depuis le 03/12)
+| YouTube | Sujet | TikTok | Publication YouTube |
+|---|---|---|---|
+| n°1 | Webvan | n°1 | 02/12 20:25 |
+| n°2 | Pets.com | n°2 | 02/12 20:34 |
+| n°3 | Boo.com | n°5 | 03/12 00:52 (description encore « n°5 », à corriger dans YouTube Studio) |
+| n°4 | Netflix/Qwikster | n°6 | 03/12 12:00 (après go) |
+| n°5 | Iridium | n°3 | 03/12 20:40 |
+| n°6 | MySpace | n°4 | 03/12 20:45 |
+Test voix Eleven v4 Turbo (moitié prix) sur Netflix/Qwikster.
