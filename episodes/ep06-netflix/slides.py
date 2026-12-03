@@ -320,7 +320,7 @@ def t23(p):  # et toi, tu resterais abonné si +60 % ? : interrupteur + étiquet
 def t24(p):  # fin
     K.r31(p)
 
-PLANS = [
+PLANS_TURBO = [  # minutage d'origine (voix Turbo de test), recalé ci-dessous sur la voix v4
     (0.0, 2.4, t01), (2.4, 4.1, t02), (4.1, 5.9, t03), (5.9, 7.2, t04), (7.2, 10.9, t05), (10.9, 13.5, t06),
     (13.5, 17.4, t07), (17.4, 20.2, t08), (20.2, 23.2, t09), (23.2, 26.8, t10), (26.8, 28.0, t11), (28.0, 32.7, t12),
     (32.7, 37.4, t13), (37.4, 40.3, t14), (40.3, 42.6, t15), (42.6, 44.2, t16), (44.2, 48.6, t17), (48.6, 51.5, t18),
@@ -328,6 +328,18 @@ PLANS = [
 ]
 SCALE = {"t01": 1.0, "t04": 1.0, "t14": 1.0, "t17": 1.0, "t20": 1.0, "t21": 1.0, "t24": 1.0, "t11": 1.0, "t16": 1.0,
          "t13": 1.0, "t07": 1.0, "t12": 1.0}
+
+def _phr(words_file):
+    return M.R.chunk_from_phrases(M.R.load_words(os.path.join(HERE, words_file), ep.FIXES), ep.SUB_PHRASES)
+
+def _retime():
+    import numpy as np
+    old = [s for s, _, _ in _phr("words_turbo.json")] + [74.0]
+    new = [s for s, _, _ in _phr("words.json")] + [ep.TOTAL]
+    w = lambda t: float(np.interp(t, old, new))
+    return [(round(w(a), 2), round(w(b), 2) if b < 74.0 else ep.TOTAL, fn) for a, b, fn in PLANS_TURBO]
+
+PLANS = _retime()
 
 def draw_plan(fn):
     p = Pen(); p.k = SCALE.get(fn.__name__, 1.1); fn(p); p.k = 1.0

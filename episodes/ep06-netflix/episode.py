@@ -1,9 +1,9 @@
 OUTPUT = "revers07_netflix.mp4"
-TOTAL = 74.0
+TOTAL = 70.7  # voix eleven_v4 (68,96 s) ; 74.0 avec la voix Turbo de test
 
 # Corrections de la transcription (la voix dit bien le texte du script)
 FIXES = [("DVDs", "DVD"), ("esture.", "est sûr :"), ("2", "deux"), ("Quickster.", "Qwikster."), ("Quickster", "Qwikster"),
-         ("partentent", "partent")]
+         ("partentent", "partent"), ("perdu", "perdus"), ("trois", "3", 0)]
 
 # DA Revers : le gros chiffre d'ouverture s'affiche en TITRE et sert de sous-titre -> la 1re phrase n'est pas sous-titrée
 SUB_TITLE_FIRST = True

@@ -16,7 +16,7 @@ for s0, e0, ph in SL.subs():
 bg = Image.new("RGB", (W, H), M.BG)
 
 def frame(t, n):
-    t0, t1, _ = SL.PLANS[n]; k = (t - t0) / (t1 - t0); z = 1.0 + 0.04 * k
+    t0, t1, _ = SL.PLANS[n]; k = min(1.0, max(0.0, (t - t0) / (t1 - t0))); z = 1.0 + 0.04 * k
     cw, ch = W / z, H / z
     im = bases[n].resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2 - 20 * k, (W + cw) / 2, (H + ch) / 2 - 20 * k))
     f = min(1.0, (t - t0) / 0.2)
