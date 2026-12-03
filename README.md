@@ -93,3 +93,9 @@ Style illustré minimaliste « Papier » : fond crème, illustrations au trait n
 
 ## Voix (03/12)
 On reste sur **eleven_v4** (Lucas Doré). Test Turbo v2.5 refusé par l'utilisateur (moins bonne, et même prix via le connecteur).
+
+## DA retenue (03/12, après test Netflix)
+- Images **générées sur Canva** (generate-image, PORTRAIT_9_16, « no text, no logos »), récupérées en pleine résolution via un design de travail Canva + export PNG. Aucun crédit ElevenLabs pour les images ; décompte sur la limite IA Canva.
+- **Chaque plan a son image unique** : jamais la même image réutilisée dans une vidéo (une génération par plan, ~20-25 par épisode).
+- Voix eleven_v4, sous-titres en phrases (blanc + contour noir, mots-clés rouge/vert), titre chiffré d'ouverture, flèche animée vers l'abonnement.
+- Script de montage : `episodes/ep06-netflix/make_canva.py`.
